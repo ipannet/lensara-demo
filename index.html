@@ -165,7 +165,7 @@ main > section { position: relative; }
 .tingkap--2::before { left: auto; right: -8vw; top: var(--at, 6%); width: max(1000px, 82vw); transform: translate3d(0, var(--geser, 0px), 0) scaleX(-1); }
 .tingkap--3::before { left: 24vw; opacity: .16; }
 .tingkap::before { --geser: inherit; } .plat::after { --kilat: inherit; }
-.motion .prop[data-prop] { will-change: transform; }
+.motion :is(.prop[data-prop], .bokeh i) { will-change: transform; }
 .prop { position: absolute; width: calc(var(--w) * var(--ps, 1)); max-width: none; height: auto; transform: translate3d(0, var(--geser, 0px), 0) rotate(var(--r, 0deg)); filter: drop-shadow(0 3px 2px rgb(10 20 16 / .35)) drop-shadow(0 22px 18px rgb(10 20 16 / .4)); pointer-events: none; }
 .bokeh { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .bokeh i { position: absolute; width: var(--s); aspect-ratio: 1; border-radius: 50%; left: var(--x); top: var(--y); background: radial-gradient(circle, rgb(var(--c) / .16) 40%, rgb(var(--c) / .24) 62%, rgb(var(--c) / 0) 71%); transform: translate3d(var(--bx, 0px), var(--by, 0px), 0); }
@@ -176,6 +176,8 @@ main > section { position: relative; }
 .hdr { position: fixed; inset: 10px 0 auto; z-index: 50; color: #fff; pointer-events: none; transition: transform .55s var(--ease-out); }
 .hdr.is-hidden:not(:focus-within) { transform: translateY(calc(-100% - 24px)); }
 .hdr__kapsul { position: relative; width: min(100% - 2 * clamp(10px, 5vw - 16px, 60px), 1420px); margin-inline: auto; padding: 0 8px 0 18px; border-radius: 17px; pointer-events: auto; background: linear-gradient(rgb(48 55 62 / .78), rgb(17 21 26 / .84)); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); box-shadow: inset 0 1px 0 rgb(255 255 255 / .34), inset 0 0 0 1px rgb(255 255 255 / .12), 0 2px 4px rgb(6 9 12 / .3), 0 18px 34px -14px rgb(6 9 12 / .7); }
+/* Telefon: tiada kaca kabur di kepala. Ia dikira semula pada setiap bingkai tatalan dan membebankan telefon biasa; warnanya dipekatkan sebagai ganti. */
+@media (max-width: 900px) { .hdr__kapsul { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(rgb(48 55 62 / .96), rgb(17 21 26 / .97)); } .prop { filter: drop-shadow(0 9px 8px rgb(10 20 16 / .42)); } }
 .hdr__in { display: flex; align-items: center; gap: 12px; height: 60px; }
 .logo { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 23px; font-stretch: 122%; font-weight: 480; letter-spacing: -.02em; text-decoration: none; }
 .logo .ic { width: 28px; height: 28px; stroke-width: 1.700; }
@@ -217,7 +219,8 @@ html:not(.js) .hero__tajam { clip-path: none; }
 .hero__akhir { position: absolute; inset: auto 0 0; z-index: 4; display: none; align-items: end; justify-content: space-between; gap: 24px; padding-bottom: clamp(32px, 7vh, 72px); }
 .pin .hero__akhir { display: flex; flex-direction: row-reverse; visibility: hidden; }
 .hero__akhir p { max-width: 17ch; font-size: clamp(27px, 3.600vw, 54px); font-stretch: 115%; line-height: 1.08; letter-spacing: -.025em; }
-.lensa { --D: min(74svh, 44vw); position: absolute; z-index: 3; left: 0; top: 0; width: var(--D); height: var(--D); transform: translate(calc(28vw - 50%), calc(53svh - 50%)); border-radius: 50%; will-change: transform; filter: drop-shadow(0 40px 50px rgb(0 0 0 / .65)); }
+.lensa { --D: min(74svh, 44vw); position: absolute; z-index: 3; left: 0; top: 0; width: var(--D); height: var(--D); transform: translate(calc(28vw - 50%), calc(53svh - 50%)); border-radius: 50%; will-change: transform; box-shadow: 0 40px 100px rgb(0 0 0 / .65); } /* bukan filter: gelang di dalamnya berpusing, jadi filter terpaksa dikira pada setiap bingkai */
+.motion :is(.lensa__gelang, .lensa__kaca img) { will-change: transform; }
 .lensa__kaca { position: absolute; inset: 15.500%; border-radius: 50%; overflow: hidden; background: #080c0b; }
 .lensa__kaca img { position: absolute; max-width: none; object-fit: cover; object-position: var(--ox, 50%) 62%; }
 .lensa__kaca svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -239,7 +242,7 @@ html:not(.js) .hero__tajam { clip-path: none; }
 .cincin__skala b::before { content: ""; position: absolute; left: 50%; top: -8px; width: 2px; height: 7px; background: currentColor; }
 /* jalur filem ke bilik gelap */
 .pita-filem { right: -38%; bottom: calc(var(--sambung) - 134px); z-index: 1; rotate: 2.200deg; }
-.pita-filem .filem { display: flex; gap: 10px; width: max-content; --lb: 20px; padding: 24px 10px; --lubang: #e2b9a8; }
+.pita-filem .filem { display: flex; gap: 10px; width: max-content; --lb: 20px; padding: 24px 10px; --lubang: #e2b9a8; --angkat: 0 2px 2px rgb(10 20 16 / .2), 0 12px 16px -8px rgb(10 20 16 / .5); } /* bayang pendek: yang panjang menggelapkan tajuk di bawahnya */
 .pita-filem img { width: 114px; height: 76px; max-width: none; border-radius: 3px; filter: sepia(.5) saturate(1.5) hue-rotate(-22deg) brightness(.92); }
 /* jalur ujian dedahan */
 .ujian { left: calc(var(--pad) + 2%); top: calc(var(--sambung) * .44 - 50px); width: min(640px, 74vw); padding: 7px 7px 26px; background: #f7f3ea var(--imej-kertas) 0 0 / 260px; background-blend-mode: soft-light; box-shadow: var(--angkat); rotate: -2.600deg; }
@@ -278,16 +281,12 @@ html:not(.js) .hero__tajam { clip-path: none; }
 
 /* 4. Awak nak shoot apa? Lima album dalam bulatan (putar.js). Setiap album ada satu gambar besar dan tiga kecil; yang ditekan membesar.
    Harga hanya ada dalam senarai harga; butang di bawah kad membawa ke jenis yang sama di sana. */
-.karusel { --langkah: 40svh; margin-top: -1px; overflow: clip visible; background: var(--merah); }
-.karusel__lekat { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: clamp(10px, 1.8svh, 22px); min-height: min(100svh, 940px); padding-block: calc(var(--hdr) + 14px) clamp(18px, 3svh, 36px); }
-/* Skrin cukup tinggi: bahagian ini melekat sebentar, dan setiap tatalan pendek memusing satu gambar. */
-.pin .karusel:not(.is-panjang) { height: calc(100svh + 4 * var(--langkah)); overflow: visible; }
-.pin .karusel:not(.is-panjang) .karusel__lekat { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: clip visible; }
+.karusel { margin-top: -1px; overflow: clip visible; background: var(--merah); }
+.karusel__lekat { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: clamp(10px, 1.8svh, 22px); height: max(min(100svh, 1080px), var(--rendah)); --rendah: 680px; min-height: min-content; padding-block: calc(var(--hdr) + 14px) clamp(18px, 3svh, 36px); } /* tinggi tetap, bukan min-height: saiz kad dikira daripadanya (cqh) */
 .karusel__kepala { display: grid; grid-template-columns: minmax(0, 1fr) clamp(132px, 11vw, 184px) minmax(0, 1fr); align-items: center; gap: 24px; min-height: clamp(60px, 9.5svh, 100px); } .karusel__kepala p { justify-self: end; max-width: 32ch; font-size: 16px; line-height: 1.4; text-align: right; text-wrap: balance; }
 .karusel__kepala .h2 { max-width: none; font-size: clamp(24px, 2vw, 38px); }
 
 .karusel__pentas { position: relative; flex: 1 1 auto; min-height: 380px; container-type: size; display: grid; place-items: center; overflow: clip; overflow-clip-margin: 30px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
-html:not(.pin) .karusel__pentas, .is-panjang .karusel__pentas { flex: none; height: clamp(400px, 64svh, 620px); }
 .karusel__pentas.is-heret { cursor: grabbing; }
 /* Bayang di lantai, betul-betul di bawah gambar tengah. */
 .foto, .karusel__pentas::after { --k: min(1240px, 82cqw, (100cqh - 124px) * 2.3); --h: min(100cqh - 34px, var(--k) * .64 + 72px); }
@@ -305,7 +304,7 @@ html:not(.pin) .karusel__pentas, .is-panjang .karusel__pentas { flex: none; heig
 .helai::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 #ff8d4d; transition: box-shadow .25s; pointer-events: none; } .helai:focus-visible { outline: 0; } .helai:focus-visible::after { box-shadow: inset 0 0 0 3px #ffb487, inset 0 0 0 6px #15211d; }
 .foto__g img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 /* Jiran memudar ke warna latar, seperti benda yang jauh. */
-.foto::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--merah); opacity: calc(var(--kabus, 0) * 1.25); pointer-events: none; }
+.foto::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--merah); opacity: .3; transition: opacity .5s; pointer-events: none; } .foto.di-jauh::after { opacity: .6; } .foto.is-kini::after { opacity: 0; }
 /* Kepala bingkai: papan nama dalam warna bingkai, lebih gelap daripadanya. Satu garisan bermula dari nama dan menjadi bentuk shoot itu
    (cincin, topi konvo, keluarga, botol, mikrofon); ia melukis dirinya bila bingkai sampai ke tengah. Jiran di kanan bernama di hujung kanan,
    kerana hujung kirinya terlindung di belakang bingkai tengah. */
@@ -327,24 +326,30 @@ html:not(.pin) .karusel__pentas, .is-panjang .karusel__pentas { flex: none; heig
 @media (hover: hover) and (pointer: fine) {
   .foto { background: radial-gradient(circle 260px at var(--cx, 50%) var(--cy, 0%), rgb(255 255 255 / var(--cahaya)), transparent) , var(--jenis); --cahaya: 0; transition: --cahaya .35s, translate .4s var(--ease-out); }
   .foto::before { content: ""; position: absolute; inset: 0 0 -12px; z-index: -1; }
-  .is-diam .foto::after { transition: opacity .35s; }
   .foto.is-kini:hover { --cahaya: .42; } .foto.is-kini .helai:hover img { scale: 1.05; } .helai[aria-pressed="false"]:hover::after { box-shadow: inset 0 0 0 3px #ff8d4d; }
-  .foto:not(.is-kini):hover { --cahaya: .2; translate: 0 -9px; } .foto:not(.is-kini):hover::after { opacity: calc(var(--kabus, 0) * .3); } .foto:not(.is-kini):active { translate: 0 -4px; transition-duration: .12s; }
+  .foto:not(.is-kini):hover { --cahaya: .2; translate: 0 -9px; } .foto:not(.is-kini):hover::after { opacity: .08; } .foto:not(.is-kini):active { translate: 0 -4px; transition-duration: .12s; }
 }
-@media (max-width: 900px) { .foto { background: radial-gradient(circle 230px at var(--cx, 50%) 0%, rgb(255 255 255 / .4), transparent), var(--jenis); } }
+@media (max-width: 900px) { .foto { background: radial-gradient(circle 230px at 50% 0%, rgb(255 255 255 / .4), transparent), var(--jenis); } }
 @media (prefers-reduced-motion: reduce) { .foto:not(.is-kini):is(:hover, :active) { translate: none; } .foto.is-kini .helai:hover img { scale: none; } } /* cahaya kekal, gerakan tidak */
+/* Kedudukan cahaya tidak diwarisi, supaya tetikus yang bergerak tidak mengira semula gaya setiap gambar di dalam bingkai. */
+@property --cx { syntax: "<percentage>"; inherits: false; initial-value: 50%; }
+@property --cy { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
 @property --cahaya { syntax: "<number>"; inherits: false; initial-value: 0; }
-.karusel__bawah { display: grid; grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr); align-items: center; gap: 12px; } .karusel__bawah .btn { min-height: 48px; }
-/* Anak panah menyebut nama shoot yang akan datang. */
-.arah { display: inline-flex; align-items: center; gap: 12px; justify-self: start; min-height: 48px; padding: 0 6px; border: 0; background: none; color: inherit; font-size: clamp(18px, 1.5vw, 23px); font-stretch: 116%; letter-spacing: -.02em; cursor: pointer; } .arah b { font-weight: 480; } .arah:last-child { justify-self: end; }
-.arah .ic { width: 1.25em; height: 1.25em; color: #ffa066; transition: translate .4s var(--ease-out); } .arah:active { opacity: .75; }
-@media (hover: hover) and (pointer: fine) { .arah:hover .ic { translate: -7px 0; } .arah:last-child:hover .ic { translate: 7px 0; } }
-
+.karusel__bawah { display: grid; grid-template: "kira kira kira kira" auto "kiri semua harga kanan" auto / minmax(0, 1fr) auto auto minmax(0, 1fr); align-items: center; gap: 12px 16px; } .karusel__bawah .btn { min-height: 48px; }
+/* Kad ke berapa daripada lima: nombor, dan lima bingkai kecil. */
+.kiraan { grid-area: kira; justify-self: center; display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1; font-variant-numeric: tabular-nums; } .kiraan b { font-weight: 560; } .kiraan span { display: flex; gap: 5px; }
+.kiraan i { width: 22px; height: 5px; border-radius: 2px; background: rgb(255 241 234 / .3); transition: background-color .4s; } .kiraan i.is-kini { background: #ff8d4d; }
+/* Anak panah: cakera cerah yang mudah dilihat, bersama nama shoot yang akan datang. */
+.arah { display: inline-flex; align-items: center; gap: 11px; grid-area: kiri; justify-self: end; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font-size: clamp(17px, 1.4vw, 21px); font-stretch: 116%; letter-spacing: -.02em; cursor: pointer; } .arah b { font-weight: 480; } .arah--kanan { grid-area: kanan; justify-self: start; }
+.arah .ic { flex: none; width: 46px; height: 46px; padding: 12px; border-radius: 50%; color: #15211d; background: linear-gradient(#fff, #dfe4e0); box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgb(21 33 29 / .16), 0 2px 3px rgb(0 0 0 / .35), 0 10px 18px -8px rgb(0 0 0 / .7); transition: translate .4s var(--ease-out), scale .16s var(--ease-out); } .arah:active .ic { scale: .92; }
+@media (hover: hover) and (pointer: fine) { .arah:hover .ic { translate: -5px 0; } .arah--kanan:hover .ic { translate: 5px 0; } }
 
 @media (max-width: 900px) {
-  .karusel__lekat { gap: 8px; padding-block: 14px 14px; } .karusel__kepala { gap: 10px; }
+  .karusel__lekat { --rendah: 590px; gap: 8px; padding-block: 14px 14px; } .karusel__kepala { gap: 10px; }
   .karusel__kepala { position: relative; display: block; min-height: 34px; } .karusel__kepala p { max-width: none; margin-top: 4px; padding-right: 92px; font-size: 14.500px; line-height: 1.3; text-align: left; } .karusel .gantung { position: absolute; right: var(--pad); top: 0; width: 78px; height: 36px; } .karusel .lampu { --w: 78px; bottom: 0; }
-  .karusel__bawah { grid-template-columns: minmax(0, .84fr) minmax(0, 1fr); gap: 2px 9px; } .karusel__bawah .btn { order: -1; padding-inline: 8px; font-size: 15px; } .arah { min-height: 44px; font-size: 18px; }
+  /* Anak panah dan kiraan betul-betul di bawah kad; dua butang di bawahnya. */
+  .karusel__bawah { grid-template: auto auto / minmax(0, .84fr) minmax(0, 1fr); gap: 9px; } .karusel__bawah > .kiraan { grid-area: 1 / 1 / 2 / 3; flex-direction: column; gap: 7px; } .kiraan i { width: 10px; height: 5px; } .kiraan span { gap: 3px; } .karusel__bawah .btn { grid-row: 2; padding-inline: 8px; font-size: 15px; }
+  .arah { grid-area: 1 / 1; justify-self: start; min-height: 44px; gap: 8px; font-size: 16px; } .arah--kanan { grid-area: 1 / 2; justify-self: end; } .arah .ic { width: 40px; height: 40px; padding: 10px; }
   .karusel__pentas { min-height: 370px; } .karusel__pentas::after { height: 20px; top: calc(50% + var(--h) / 2 - 2px); } .foto, .karusel__pentas::after { --k: min(640px, 86cqw); --h: min(100cqh - 22px, var(--k) * 1.92); } .foto { gap: 5px; padding: 7px; border-radius: 12px; } .foto figcaption { --t: 42px; } .foto figcaption b { padding-inline: 11px; font-size: 21px; } .foto { --nama: 68px; } .foto[data-foto="produk"] { --nama: 77px; } .foto[data-foto="keluarga"] { --nama: 94px; } .foto[data-foto="kahwin"] { --nama: 78px; } .foto[data-foto="acara"] { --nama: 62px; } .foto figcaption svg { inset: 0 0 0 calc(var(--nama) + 14px); width: calc(100% - var(--nama) - 14px); stroke-width: 2.2; } .foto figcaption .o { stroke-width: 2.6; } .karusel__kepala .h2 { padding-right: 100px; font-size: clamp(18px, 5.3vw, 34px); line-height: 30px; }
   .foto[data-foto="konvo"] .helai:first-child[aria-pressed="true"] img { object-position: 19% 50%; } /* kad telefon tinggi: muka graduan di depan kekal dalam bingkai */
   /* Telefon: tiga gambar kecil sebaris di bawah gambar besar. */
@@ -364,7 +369,7 @@ html:not(.pin) .karusel__pentas, .is-panjang .karusel__pentas { flex: none; heig
 @media (max-width: 380px) and (orientation: portrait) { .hero .hero__text .btn { padding-inline: 11px; font-size: 14px; } }
 /* Tanpa JavaScript: gambar sebaris, dan semua panel di bawahnya. */
 html:not(.js) .karusel__bawah { display: none; }
-html:not(.js) .karusel__pentas { container-type: normal; display: flex; gap: 14px; padding-inline: var(--pad); overflow: auto hidden; } html:not(.js) .foto { flex: none; width: min(420px, 80vw); height: auto; } html:not(.js) .foto__g { aspect-ratio: 3 / 2; } html:not(.js) .helai { width: 100% !important; height: 100% !important; }
+html:not(.js) .karusel__pentas { container-type: normal; display: flex; gap: 14px; padding-inline: var(--pad); overflow: auto hidden; } html:not(.js) .foto { flex: none; width: min(420px, 80vw); height: auto; } html:not(.js) .foto__g { aspect-ratio: 3 / 2; } html:not(.js) .helai { width: 100% !important; height: 100% !important; pointer-events: none; } html:not(.js) .foto::after { opacity: 0; }
 
 /* Jalur filem: dipakai oleh gulung pakej */
 .filem { position: relative; background: #0f1513 var(--imej-bijian); background-blend-mode: soft-light; box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), inset 0 -1px 0 rgb(255 255 255 / .1), var(--angkat); --lb: 26px; padding-block: calc(var(--lb) + 10px); }
@@ -375,7 +380,7 @@ html:not(.js) .karusel__pentas { container-type: normal; display: flex; gap: 14p
 .ambang { position: relative; height: calc(var(--sambung) + 1px); margin-top: -1px; overflow: clip visible; background: linear-gradient(in oklab 180deg, var(--bangku), #c9a7a2 24%, #a0483a 50%, #56170f 76%, var(--merah)); }
 .gelap { color: #fff1ea; }
 .dinding { position: absolute; inset: 0; z-index: -1; } .dinding::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--merah), transparent 34%, transparent 74%, var(--merah)); }
-.dinding i { --c: #641c2c; position: absolute; inset: 0; background: radial-gradient(70% 80% at 50% 40%, var(--c), color-mix(in oklab, var(--c) 42%, var(--merah)) 70%, var(--merah)); opacity: 0; will-change: opacity; transition: opacity 1.4s ease; } .dinding i.is-kini { opacity: 1; }
+.dinding i { --c: #641c2c; position: absolute; inset: 0; background: radial-gradient(70% 80% at 50% 40%, var(--c), color-mix(in oklab, var(--c) 42%, var(--merah)) 70%, var(--merah)); opacity: 0; transition: opacity 1.4s ease; } .dinding i.is-kini { opacity: 1; }
 .dinding [data-type="konvo"] { --c: #24406b; } .dinding [data-type="keluarga"] { --c: #1d5a4b; } .dinding [data-type="acara"] { --c: #6b421c; } .dinding [data-type="produk"] { --c: #4d5963; }
 .gantung { position: relative; z-index: -1; align-self: stretch; clip-path: inset(calc((var(--hdr) + 14px + 70px) * -1) -400px -400px); }
 .lampu { --w: clamp(132px, 11vw, 184px); position: absolute; left: 50%; bottom: -8px; width: var(--w); margin-left: calc(var(--w) / -2); max-width: none; overflow: visible; transform-origin: 50% -170%; } .lampu__merah { opacity: 0; }
@@ -859,10 +864,12 @@ body:has(.halaman-lain) .tukar { bottom: 8px; box-shadow: 0 0 0 1px rgb(255 255 
 .tukar button { display: block; width: 100%; min-height: 46px; padding: 0 16px; border: 0; border-top: 1px solid rgb(255 255 255 / .14); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .tukar button:hover { background: rgb(255 255 255 / .1); } .tukar button[aria-pressed="true"] { color: #ffb48a; font-weight: 600; }
 .tukar :focus-visible { outline: 3px solid #ff9c62; outline-offset: -3px; }
 @media (max-width: 600px) { body:not(:has(.halaman-lain)) .tukar { top: 68px; bottom: auto; } .tukar { left: auto; right: 10px; } .tukar:not([open]) summary span { display: none; } }
+/* Telefon, laman utama: butang ini hanya ada di skrin pertama dan selepas tempahan dihantar, supaya ia tidak menutup kandungan semasa menatal. */
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) { body:not(:has(.halaman-lain)):not(:has(.hdr.is-hero)) .tukar:not([open]) { visibility: hidden; } body:not(:has(.halaman-lain)):not(:has(.hdr.is-hero)):has(.nombor) .tukar { visibility: visible; top: auto; bottom: 14px; } }
 @media print { .tukar { display: none; } }
 </style>
 <!-- Tanpa JavaScript: sorok kawalan yang tidak akan berbuat apa-apa. Di sini, bukan dalam style.css, kerana halaman status berkongsi fail itu. -->
-<noscript><style>main button, [data-filters], .borang__kertas, .resit { display: none !important; }</style></noscript>
+<noscript><style>main button:not(.helai), [data-filters], .borang__kertas, .resit { display: none !important; }</style></noscript>
 <script>
   // Motion is opt-in: the page reads as a normal static page until GSAP is confirmed.
   (function () {
@@ -1033,17 +1040,18 @@ body:has(.halaman-lain) .tukar { bottom: 8px; box-shadow: 0 0 0 1px rgb(255 255 
       <p>Ini hasil kerja kami. Tekan gambar untuk besarkan.</p>
     </div>
     <div class="karusel__pentas" data-pentas>
-      <figure class="foto" data-foto="konvo"><figcaption><b>Konvo</b><svg viewBox="82 -2 190 56" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path pathLength="1" d="M-220 46H148c7 0 9-3 9-9V26"/><path pathLength="1" d="M199 26v11c0 6 2 9 9 9H600"/><path pathLength="1" d="M157 37c12 8 30 8 42 0"/><path pathLength="1" d="M138 18 178 4l40 14-40 14Z"/><path class="o" pathLength="1" d="M178 18l33 5v13m-3 7 3-7 3 7"/></svg></figcaption><div class="foto__g" data-album><button class="helai" type="button" aria-pressed="true" aria-label="Besarkan: Barisan graduan bertudung dan bertopi konvo merah hati, tersenyum sambil memegang bunga" style="--n:0"><img data-gambar src="https://images.unsplash.com/photo-1782898638881-e84fcdaafb81?auto=format&amp;fit=crop&amp;w=1080&amp;h=720&amp;q=74" width="1080" height="720" loading="lazy" alt="Barisan graduan bertudung dan bertopi konvo merah hati, tersenyum sambil memegang bunga"></button></div></figure>
-      <figure class="foto" data-foto="produk"><figcaption><b>Produk</b><svg viewBox="82 -2 190 56" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path pathLength="1" d="M-220 46H138V28c0-6 6-7 6-12v-3h16v3c0 5 6 6 6 12v18H600"/><path pathLength="1" d="M138 29h28M138 39h28"/><path pathLength="1" d="M218 46V24M206 6l26 7-5 18-26-7Z"/><path class="o" pathLength="1" d="M146 9V2h12v7Z"/><path class="o" pathLength="1" d="M193 13l-13 5"/><path class="o" pathLength="1" d="M190 23l-12 4"/></svg></figcaption><div class="foto__g" data-album><button class="helai" type="button" aria-pressed="true" aria-label="Besarkan: Sebotol produk di atas meja studio dengan latar oren dan lampu" style="--n:0"><img data-gambar src="https://images.unsplash.com/photo-1763970586854-62e14f07ae35?auto=format&amp;fit=crop&amp;w=1080&amp;h=720&amp;q=74" width="1080" height="720" loading="lazy" alt="Sebotol produk di atas meja studio dengan latar oren dan lampu"></button></div></figure>
-      <figure class="foto" data-foto="keluarga"><figcaption><b>Keluarga</b><svg viewBox="82 -2 190 56" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path pathLength="1" d="M-220 46H124c0-12 6-17 14-17s14 5 14 17c0-9 4-12 10-12s10 3 10 12c0-9 4-12 10-12s10 3 10 12c0-12 6-17 14-17s14 5 14 17H600"/><path pathLength="1" d="M138 26a7 7 0 1 0-.1 0"/><path pathLength="1" d="M162 31.5a5 5 0 1 0-.1 0"/><path pathLength="1" d="M182 31.5a5 5 0 1 0-.1 0"/><path pathLength="1" d="M206 26a7 7 0 1 0-.1 0"/><path class="o" pathLength="1" d="M172 16l-6-6c-3-5 3-8 6-4 3-4 9-1 6 4Z"/></svg></figcaption><div class="foto__g" data-album><button class="helai" type="button" aria-pressed="true" aria-label="Besarkan: Ibu bapa dan dua anak bergambar di taman yang hijau" style="--n:0"><img data-gambar src="https://images.unsplash.com/photo-1761839258657-457dda39b5cc?auto=format&amp;fit=crop&amp;w=1080&amp;h=720&amp;q=74" width="1080" height="720" loading="lazy" alt="Ibu bapa dan dua anak bergambar di taman yang hijau"></button></div></figure>
-      <figure class="foto" data-foto="kahwin"><figcaption><b>Kahwin</b><svg viewBox="82 -2 190 56" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path pathLength="1" d="M-220 46H164a19 19 0 1 0-.1 0H192a19 19 0 1 0-.1 0H600"/><path class="o" pathLength="1" d="M164 8l-8-5 3-4h10l3 4Z"/></svg></figcaption><div class="foto__g" data-album><button class="helai" type="button" aria-pressed="true" aria-label="Besarkan: Pasangan pengantin berpimpin tangan di pantai ketika matahari terbenam" style="--n:0"><img data-gambar src="https://images.unsplash.com/photo-1769540209420-f137f98194e8?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.6&amp;fp-y=.66&amp;fp-z=1.45&amp;w=1080&amp;h=720&amp;q=74" width="1080" height="720" loading="lazy" alt="Pasangan pengantin berpimpin tangan di pantai ketika matahari terbenam"></button></div></figure>
-      <figure class="foto" data-foto="acara"><figcaption><b>Acara</b><svg viewBox="82 -2 190 56" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path pathLength="1" d="M-220 46H84a8 8 0 0 1 16 0 8 8 0 0 1 16 0 8 8 0 0 1 16 0H222a8 8 0 0 1 16 0 8 8 0 0 1 16 0 8 8 0 0 1 16 0H600"/><path pathLength="1" d="M169 10a8 8 0 0 1 16 0v10a8 8 0 0 1-16 0Z"/><path pathLength="1" d="M162 19c0 18 30 18 30 0M177 33v13"/><path class="o" pathLength="1" d="M199 6c5 6 5 14 0 20"/><path class="o" pathLength="1" d="M207 1c8 9 8 21 0 30"/><path class="o" pathLength="1" d="M155 6c-5 6-5 14 0 20"/><path class="o" pathLength="1" d="M147 1c-8 9-8 21 0 30"/></svg></figcaption><div class="foto__g" data-album><button class="helai" type="button" aria-pressed="true" aria-label="Besarkan: Tetamu berbual di majlis makan malam dengan lampu hangat" style="--n:0"><img data-gambar src="https://images.unsplash.com/photo-1768508947825-0a63f7c46a2b?auto=format&amp;fit=crop&amp;w=1080&amp;h=720&amp;q=74" width="1080" height="720" loading="lazy" alt="Tetamu berbual di majlis makan malam dengan lampu hangat"></button></div></figure>
+      <figure class="foto" data-foto="konvo"><figcaption><b>Konvo</b><svg viewBox="82 -2 190 56" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path pathLength="1" d="M-220 46H148c7 0 9-3 9-9V26"/><path pathLength="1" d="M199 26v11c0 6 2 9 9 9H600"/><path pathLength="1" d="M157 37c12 8 30 8 42 0"/><path pathLength="1" d="M138 18 178 4l40 14-40 14Z"/><path class="o" pathLength="1" d="M178 18l33 5v13m-3 7 3-7 3 7"/></svg></figcaption><div class="foto__g" data-album><button disabled class="helai" type="button" aria-pressed="true" aria-label="Besarkan: Barisan graduan bertudung dan bertopi konvo merah hati, tersenyum sambil memegang bunga" style="--n:0"><img data-gambar src="https://images.unsplash.com/photo-1782898638881-e84fcdaafb81?auto=format&amp;fit=crop&amp;w=1080&amp;h=720&amp;q=74" width="1080" height="720" loading="lazy" alt="Barisan graduan bertudung dan bertopi konvo merah hati, tersenyum sambil memegang bunga"></button></div></figure>
+      <figure class="foto" data-foto="produk"><figcaption><b>Produk</b><svg viewBox="82 -2 190 56" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path pathLength="1" d="M-220 46H138V28c0-6 6-7 6-12v-3h16v3c0 5 6 6 6 12v18H600"/><path pathLength="1" d="M138 29h28M138 39h28"/><path pathLength="1" d="M218 46V24M206 6l26 7-5 18-26-7Z"/><path class="o" pathLength="1" d="M146 9V2h12v7Z"/><path class="o" pathLength="1" d="M193 13l-13 5"/><path class="o" pathLength="1" d="M190 23l-12 4"/></svg></figcaption><div class="foto__g" data-album><button disabled class="helai" type="button" aria-pressed="true" aria-label="Besarkan: Sebotol produk di atas meja studio dengan latar oren dan lampu" style="--n:0"><img data-gambar src="https://images.unsplash.com/photo-1763970586854-62e14f07ae35?auto=format&amp;fit=crop&amp;w=1080&amp;h=720&amp;q=74" width="1080" height="720" loading="lazy" alt="Sebotol produk di atas meja studio dengan latar oren dan lampu"></button></div></figure>
+      <figure class="foto" data-foto="keluarga"><figcaption><b>Keluarga</b><svg viewBox="82 -2 190 56" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path pathLength="1" d="M-220 46H124c0-12 6-17 14-17s14 5 14 17c0-9 4-12 10-12s10 3 10 12c0-9 4-12 10-12s10 3 10 12c0-12 6-17 14-17s14 5 14 17H600"/><path pathLength="1" d="M138 26a7 7 0 1 0-.1 0"/><path pathLength="1" d="M162 31.5a5 5 0 1 0-.1 0"/><path pathLength="1" d="M182 31.5a5 5 0 1 0-.1 0"/><path pathLength="1" d="M206 26a7 7 0 1 0-.1 0"/><path class="o" pathLength="1" d="M172 16l-6-6c-3-5 3-8 6-4 3-4 9-1 6 4Z"/></svg></figcaption><div class="foto__g" data-album><button disabled class="helai" type="button" aria-pressed="true" aria-label="Besarkan: Ibu bapa dan dua anak bergambar di taman yang hijau" style="--n:0"><img data-gambar src="https://images.unsplash.com/photo-1761839258657-457dda39b5cc?auto=format&amp;fit=crop&amp;w=1080&amp;h=720&amp;q=74" width="1080" height="720" loading="lazy" alt="Ibu bapa dan dua anak bergambar di taman yang hijau"></button></div></figure>
+      <figure class="foto" data-foto="kahwin"><figcaption><b>Kahwin</b><svg viewBox="82 -2 190 56" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path pathLength="1" d="M-220 46H164a19 19 0 1 0-.1 0H192a19 19 0 1 0-.1 0H600"/><path class="o" pathLength="1" d="M164 8l-8-5 3-4h10l3 4Z"/></svg></figcaption><div class="foto__g" data-album><button disabled class="helai" type="button" aria-pressed="true" aria-label="Besarkan: Pasangan pengantin berpimpin tangan di pantai ketika matahari terbenam" style="--n:0"><img data-gambar src="https://images.unsplash.com/photo-1769540209420-f137f98194e8?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.6&amp;fp-y=.66&amp;fp-z=1.45&amp;w=1080&amp;h=720&amp;q=74" width="1080" height="720" loading="lazy" alt="Pasangan pengantin berpimpin tangan di pantai ketika matahari terbenam"></button></div></figure>
+      <figure class="foto" data-foto="acara"><figcaption><b>Acara</b><svg viewBox="82 -2 190 56" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path pathLength="1" d="M-220 46H84a8 8 0 0 1 16 0 8 8 0 0 1 16 0 8 8 0 0 1 16 0H222a8 8 0 0 1 16 0 8 8 0 0 1 16 0 8 8 0 0 1 16 0H600"/><path pathLength="1" d="M169 10a8 8 0 0 1 16 0v10a8 8 0 0 1-16 0Z"/><path pathLength="1" d="M162 19c0 18 30 18 30 0M177 33v13"/><path class="o" pathLength="1" d="M199 6c5 6 5 14 0 20"/><path class="o" pathLength="1" d="M207 1c8 9 8 21 0 30"/><path class="o" pathLength="1" d="M155 6c-5 6-5 14 0 20"/><path class="o" pathLength="1" d="M147 1c-8 9-8 21 0 30"/></svg></figcaption><div class="foto__g" data-album><button disabled class="helai" type="button" aria-pressed="true" aria-label="Besarkan: Tetamu berbual di majlis makan malam dengan lampu hangat" style="--n:0"><img data-gambar src="https://images.unsplash.com/photo-1768508947825-0a63f7c46a2b?auto=format&amp;fit=crop&amp;w=1080&amp;h=720&amp;q=74" width="1080" height="720" loading="lazy" alt="Tetamu berbual di majlis makan malam dengan lampu hangat"></button></div></figure>
     </div>
     <div class="wrap karusel__bawah">
-      <button class="arah" type="button" data-geser="1"><svg class="ic" aria-hidden="true"><use href="#i-kiri"/></svg><span class="sr">Pergi ke </span><b></b></button>
+      <div class="kiraan" aria-hidden="true" data-kiraan><b>1 / 5</b><span><i class="is-kini"></i><i></i><i></i><i></i><i></i></span></div>
+      <button class="arah" type="button" data-geser="-1"><svg class="ic" aria-hidden="true"><use href="#i-kiri"/></svg><span class="sr">Pergi ke </span><b></b></button>
       <button class="btn btn--garis" type="button" aria-haspopup="dialog" data-semua><span>Lihat semua gambar</span></button>
       <button class="btn" type="button" data-harga="konvo"><span>Lihat harga konvo</span></button>
-      <button class="arah" type="button" data-geser="-1"><span class="sr">Pergi ke </span><b></b><svg class="ic" aria-hidden="true"><use href="#i-kanan"/></svg></button>
+      <button class="arah arah--kanan" type="button" data-geser="1"><span class="sr">Pergi ke </span><b></b><svg class="ic" aria-hidden="true"><use href="#i-kanan"/></svg></button>
     </div>
     <p class="sr" role="status" data-khabar></p>
     </div>
@@ -4121,6 +4129,7 @@ window.LENSARA.sambungan = { url: 'https://contoh.invalid', kunci: '', turnstile
     sebut(b, true);
   };
   $$('[data-album]').forEach(box => {
+    $('.helai', box).disabled = false; /* tidak aktif dalam HTML: tanpa JavaScript, gambar kelihatan tetapi bukan butang */
     sebut($('.helai', box), true);
     const type = box.closest('[data-foto]').dataset.foto;
     box.insertAdjacentHTML('beforeend', K.album[type].slice(0, 3).map((f, i) => `<button class="helai" type="button" aria-pressed="false" aria-label="Besarkan: ${f.alt}" style="--n:${i + 1}"><img src="${pic(f.img, 420, 300, 68)}&crop=faces" data-besar="${pic(f.img, 1080, 720, 74)}&crop=faces" width="1080" height="720" loading="lazy" alt="${f.alt}"></button>`).join(''));
@@ -4625,31 +4634,28 @@ window.LENSARA.sambungan = { url: 'https://contoh.invalid', kunci: '', turnstile
 </script>
 <script id="js-putar">
 /* "Awak nak shoot apa?": lima gambar dalam satu bulatan. Yang dipilih tegak di tengah, jirannya condong dan berundur ke belakang.
-   Anak panah, klik pada jiran, leret, tetikus, pad sesentuh dan tatalan laman semuanya menukar satu angka sahaja: sasar.
+   Anak panah, klik pada jiran, leret, tetikus dan pad sesentuh semuanya menukar satu angka sahaja: sasar. Tatalan laman tidak menyentuhnya.
    Gambar mengejar sasar dengan spring, jadi gerakan boleh dipintas pada bila-bila masa. Setiap kad ialah album (ui.js); hanya album di tengah boleh ditekan. */
 (() => {
   const K = window.LENSARA, root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const sect = $('[data-putar]'), lekat = $('[data-lekat]', sect), pentas = $('[data-pentas]', sect);
-  const foto = $$('[data-foto]', sect), album = $$('[data-album]', sect), harga = $('[data-harga]', sect), khabar = $('[data-khabar]', sect), N = foto.length;
+  const sect = $('[data-putar]'), pentas = $('[data-pentas]', sect);
+  const foto = $$('[data-foto]', sect), album = $$('[data-album]', sect), harga = $('[data-harga]', sect), khabar = $('[data-khabar]', sect), kira = $('[data-kiraan]', sect), N = foto.length;
   const gerak = () => root.classList.contains('motion');
   const had = (n, a, b) => Math.min(b, Math.max(a, n)), mod = n => ((n % N) + N) % N;
   const beza = d => { d = mod(d); return d > N / 2 ? d - N : d; }; /* jalan terdekat mengelilingi bulatan */
 
-  const telefon = matchMedia('(max-width: 900px)');
   let x = 0, laju = 0, sasar = 0, condong = 0, buka = gerak() ? 0 : 1, dibuka = !gerak(), kini = -1;
-  let lebar = 1, nampak = false, bingkai = 0, dulu = 0;
+  let lebar = 1, nampak = false, bingkai = 0, dulu = 0, disentuh = false;
   let tx = 0, ty = 0, cx = 0, cy = 0; /* condong bingkai tengah mengikut tetikus: tujuan, dan nilai sekarang */
 
-  /* Kad seterusnya berada di sebelah kiri, jadi menatal ke bawah membawa gambar dari kiri ke kanan. */
+  /* Kad seterusnya berada di sebelah kanan. Setiap bingkai hanya mengubah transform dan opacity; kabus jiran ialah peralihan CSS, supaya kad tidak dilukis semula. */
   const jarak = a => (a <= 1 ? .8 * a : .8 + (a - 1) * .54);
   const lukis = () => foto.forEach((f, i) => {
-    const d = beza(i - x), a = Math.abs(d), s = -Math.sign(d), dekat = had(1 - a * 2, 0, 1); /* hanya bingkai di tengah yang mengikut tetikus */
+    const d = beza(i - x), a = Math.abs(d), s = Math.sign(d), dekat = had(1 - a * 2, 0, 1); /* hanya bingkai di tengah yang mengikut tetikus */
     f.style.transform = `perspective(1150px) translate3d(${(s * jarak(a) * lebar * (.5 + .5 * buka)).toFixed(1)}px, 0, ${(-Math.min(a, 2.5) * lebar * .3).toFixed(1)}px) rotateY(${(-s * Math.min(40, a * 32) * buka + cx * 5 * dekat).toFixed(2)}deg) rotateX(${(-cy * 4 * dekat).toFixed(2)}deg)`;
     f.style.zIndex = 50 - Math.round(a * 10);
     f.style.opacity = had((2.42 - a) / .6, 0, 1).toFixed(3);
-    if (telefon.matches && a < 1.2) f.style.setProperty('--cx', (50 + s * a * 90).toFixed(1) + '%'); /* tiada tetikus: cahaya melintasi bingkai semasa ia berpusing */
-    f.style.setProperty('--kabus', (Math.min(a, 2) * .24).toFixed(3));
   });
   const detik = t => {
     const dt = Math.min(.05, (t - dulu) / 1000 || .016); dulu = t;
@@ -4673,22 +4679,23 @@ window.LENSARA.sambungan = { url: 'https://contoh.invalid', kunci: '', turnstile
   const tunjuk = () => {
     const i = mod(sasar); if (i === kini) return;
     const awal = kini < 0, arah = Math.sign(beza(i - kini)) || 1, f = document.activeElement, fokus = !awal && album[kini].contains(f); kini = i;
-    foto.forEach((f, k) => { f.classList.toggle('is-kini', k === i); f.classList.toggle('di-kanan', beza(k - i) < 0); f.setAttribute('aria-hidden', String(k !== i)); });
+    foto.forEach((f, k) => { f.classList.toggle('is-kini', k === i); f.classList.toggle('di-kanan', beza(k - i) > 0); f.classList.toggle('di-jauh', Math.abs(beza(k - i)) > 1); f.setAttribute('aria-hidden', String(k !== i)); });
     album.forEach((p, k) => { p.inert = k !== i; });
     const nama = $('figcaption b', foto[i]).textContent;
     harga.dataset.harga = foto[i].dataset.foto; $('span', harga).textContent = `Lihat harga ${nama.toLowerCase()}`;
     if (fokus) $('.helai', album[i]).focus({ preventScroll: true }); /* album lama kini inert */
     $$('[data-geser]', sect).forEach(b => { $('b', b).textContent = $('figcaption b', foto[mod(i + +b.dataset.geser)]).textContent; });
+    $('b', kira).textContent = `${i + 1} / ${N}`; $$('i', kira).forEach((t, k) => t.classList.toggle('is-kini', k === i));
     sect.dispatchEvent(new CustomEvent('lensara:shoot', { detail: { i, arah } }));
     if (!awal) khabar.textContent = `${nama}, ${i + 1} daripada ${N}`;
   };
-  const pusing = n => { sasar += n; condong = tx = ty = 0; tunjuk(); jalan(); };
+  const pusing = n => { disentuh = true; sasar += n; condong = tx = ty = 0; tunjuk(); jalan(); };
   const pergi = i => pusing(beza(i - sasar));
 
   /* ---------- Butang, papan kekunci dan klik ---------- */
   $$('[data-geser]', sect).forEach(b => {
     b.addEventListener('click', () => pusing(+b.dataset.geser));
-    b.addEventListener('keydown', e => { const n = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (n) { e.preventDefault(); pusing(n); } });
+    b.addEventListener('keydown', e => { const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (n) { e.preventDefault(); pusing(n); } });
   });
 
   /* ---------- Jari dan tetikus: gambar ikut tangan, dan meneruskan sedikit momentum bila dilepaskan ---------- */
@@ -4705,12 +4712,12 @@ window.LENSARA.sambungan = { url: 'https://contoh.invalid', kunci: '', turnstile
     if (!heret.pegang) {
       if (Math.abs(dy) > 9 && Math.abs(dy) > Math.abs(dx)) { heret = null; return; } /* sedang menatal laman */
       if (Math.abs(dx) < 7) return;
-      heret.pegang = true; heret.px = e.clientX; heret.x0 = x; laju = 0; condong = 0; /* bermula dari kedudukan sekarang, tanpa lompatan */
+      heret.pegang = disentuh = true; heret.px = e.clientX; heret.x0 = x; laju = 0; condong = 0; /* bermula dari kedudukan sekarang, tanpa lompatan */
       pentas.setPointerCapture(e.pointerId); pentas.classList.add('is-heret');
       return jalan();
     }
     heret.jejak.push([e.timeStamp, e.clientX]); if (heret.jejak.length > 6) heret.jejak.shift();
-    x = heret.x0 + dx / (lebar * .8);
+    x = heret.x0 - dx / (lebar * .8);
     const baru = Math.round(x); if (baru !== sasar) { sasar = baru; tunjuk(); }
     jalan();
   });
@@ -4720,7 +4727,7 @@ window.LENSARA.sambungan = { url: 'https://contoh.invalid', kunci: '', turnstile
     if (!h.pegang) return;
     baruHeret = true; pentas.classList.remove('is-heret');
     const [t0, x0] = h.jejak[0], tahan = e.timeStamp - h.jejak.at(-1)[0] > 90; /* berhenti dahulu sebelum melepaskan: tiada lontaran */
-    const v = tahan ? 0 : (e.clientX - x0) / Math.max(16, e.timeStamp - t0) * 1000 / (lebar * .8);
+    const v = tahan ? 0 : (x0 - e.clientX) / Math.max(16, e.timeStamp - t0) * 1000 / (lebar * .8);
     const ke = e.type === 'pointercancel' ? h.mula : Math.round(x + had(v * .16, -1.4, 1.4));
     laju = had(v, -7, 7); sasar = ke; tunjuk(); jalan();
   };
@@ -4751,49 +4758,33 @@ window.LENSARA.sambungan = { url: 'https://contoh.invalid', kunci: '', turnstile
     e.preventDefault(); e.stopPropagation();
     clearTimeout(senyap); senyap = setTimeout(() => { jumlah = 0; kunci = false; }, 150);
     if (kunci) return;
-    jumlah -= e.deltaX * (e.deltaMode ? 32 : 1);
+    jumlah += e.deltaX * (e.deltaMode ? 32 : 1);
     if (Math.abs(jumlah) > 50) { kunci = true; pusing(Math.sign(jumlah)); }
   }, { passive: false });
 
-  /* ---------- Tatalan laman (html.pin): setiap langkah memusing satu gambar ---------- */
-  let langkah = 0, atas = 0, giliran = null, rehat;
-  const ukur = () => {
-    lebar = foto[0].offsetWidth || 1;
-    /* Skrin yang terlalu pendek untuk seluruh bahagian: tiada lekatan, semuanya masih boleh ditekan dan dileret. */
-    sect.classList.remove('is-panjang');
-    if (lekat.scrollHeight > lekat.clientHeight + 2) sect.classList.add('is-panjang');
-    const gaya = getComputedStyle(sect);
-    langkah = getComputedStyle(lekat).position === 'sticky' ? (sect.offsetHeight - lekat.offsetHeight - parseFloat(gaya.paddingBottom)) / (N - 1) : 0;
-    atas = sect.getBoundingClientRect().top + scrollY;
-    lukis();
+  const ukur = () => { lebar = foto[0].offsetWidth || 1; lukis(); };
+
+  /* Sekali sahaja: kad bergerak sedikit ke tepi dan kembali, tanda ia boleh dileret. Tidak berlaku jika pelawat sudah menukarnya sendiri. */
+  const isyarat = () => {
+    if (disentuh || !gerak()) return;
+    condong = .17; jalan(); setTimeout(() => { condong = 0; jalan(); }, 430);
   };
-  const tatal = () => {
-    if (!langkah || langkah < 40) { giliran = null; return; }
-    atas = sect.getBoundingClientRect().top + scrollY;
-    const g = had((scrollY - atas) / langkah, 0, N - 1);
-    if (giliran === null) { giliran = Math.round(g); return; }
-    const dulunya = giliran;
-    if (Math.abs(g - giliran) > .56) giliran = Math.round(g); /* lebih sedikit daripada separuh, supaya tidak berulang-alik di sempadan */
-    clearTimeout(rehat);
-    if (heret?.pegang) return;
-    condong = had(g - giliran, -.5, .5) * .34; /* gambar mula condong sebelum bertukar, dan tegak semula bila tatalan berhenti */
-    rehat = setTimeout(() => { condong = 0; jalan(); }, 130);
-    if (giliran !== dulunya) { sasar += giliran - dulunya; tunjuk(); }
-    jalan();
-  };
-  addEventListener('scroll', tatal, { passive: true });
 
   new IntersectionObserver(([e]) => { nampak = e.isIntersecting; sect.classList.toggle('is-dekat', nampak); jalan(); }, { rootMargin: '120px 0px' }).observe(sect);
   const pembuka = new IntersectionObserver(([e]) => { if (e.isIntersecting) { pembuka.disconnect(); dibuka = true; sect.classList.add('is-buka'); jalan(); } }, { threshold: .35 });
   pembuka.observe(pentas);
+  /* Tanda itu hanya dikira selepas kad kekal di skrin 1.3 saat; pelawat yang menatal lalu akan melihatnya bila dia kembali. */
+  let tandaMasa;
+  const penanda = new IntersectionObserver(([e]) => { clearTimeout(tandaMasa); if (e.isIntersecting) tandaMasa = setTimeout(() => { penanda.disconnect(); isyarat(); }, 1300); }, { threshold: .35 });
+  penanda.observe(pentas);
   let tangguh;
-  const semula = () => { clearTimeout(tangguh); tangguh = setTimeout(() => { const lama = langkah; ukur(); if (Math.abs(lama - langkah) > 1) giliran = null; tatal(); if (Math.abs(lama - langkah) > 1) document.dispatchEvent(new Event('lensara:layout')); }, 60); };
+  const semula = () => { clearTimeout(tangguh); tangguh = setTimeout(() => { ukur(); jalan(); }, 60); };
   new ResizeObserver(semula).observe(pentas);
-  new MutationObserver(semula).observe(root, { attributes: true, attributeFilter: ['class'] }); /* motion dan pin dihidupkan atau dimatikan */
+  new MutationObserver(semula).observe(root, { attributes: true, attributeFilter: ['class'] }); /* motion dihidupkan atau dimatikan */
   addEventListener('resize', semula);
   document.fonts?.ready.then(semula);
 
-  tunjuk(); ukur(); tatal();
+  tunjuk(); ukur();
   sect.classList.add('is-sedia');
   K.putar = { ke: pergi, get kini() { return mod(sasar); }, get diam() { return !bingkai; } };
 })();
@@ -4826,9 +4817,9 @@ window.LENSARA.sambungan = { url: 'https://contoh.invalid', kunci: '', turnstile
     cat.forEach((x, k) => x.classList.toggle('is-kini', k === i));
     $('span', semuaBtn).textContent = `Lihat ${kad[i].semua.length} gambar`;
     if (awal || !gerak()) return;
-    /* Lampu: merah seperti bilik gelap, kemudian menyala semula dan berayun sedikit. */
-    $$('.lampu__cahaya', lampu).forEach(x => x.animate({ opacity: [1, .12, .12, .7, .45, 1], offset: [0, .1, .45, .6, .68, 1] }, { duration: 1250, easing: 'linear' }));
-    $('.lampu__merah', lampu).animate({ opacity: [0, .95, .9, 0], offset: [0, .1, .5, 1] }, { duration: 1250 });
+    /* Lampu: merah seperti bilik gelap, kemudian menyala semula dan berayun sedikit. Cahayanya kabur (filter), jadi ia berkelip dalam beberapa langkah, bukan pada setiap bingkai. */
+    $$('.lampu__cahaya', lampu).forEach(x => x.animate({ opacity: [1, .12, .12, .7, .45, 1], offset: [0, .1, .45, .6, .68, 1], easing: 'steps(3)' }, { duration: 1250 }));
+    $('.lampu__merah', lampu).animate({ opacity: [0, .95, .9, 0], offset: [0, .1, .5, 1], easing: 'steps(3)' }, { duration: 1250 });
     lampu.animate({ rotate: [0, 2.4, -1.7, 1.1, -.6, 0].map(x => x * arah + 'deg') }, { duration: 2600, easing: 'ease-in-out' });
   };
   sect.addEventListener('lensara:shoot', e => tukar(e.detail.i, e.detail.arah));
@@ -4859,6 +4850,7 @@ window.LENSARA.sambungan = { url: 'https://contoh.invalid', kunci: '', turnstile
     if (!document.startViewTransition || !gerak() || !dari || !hingga()) return buatnya();
     dari.style.viewTransitionName = 'gambar';
     const v = document.startViewTransition(() => { dari.style.viewTransitionName = ''; buatnya(); hingga().style.viewTransitionName = 'gambar'; });
+    v.ready.catch(e => { if (e?.name !== 'AbortError') throw e; });
     v.finished.finally(() => { const h = hingga(); if (h) h.style.viewTransitionName = ''; dari.style.viewTransitionName = ''; });
   };
   const besar = k => $('.helai[aria-pressed="true"] img', k.el);
