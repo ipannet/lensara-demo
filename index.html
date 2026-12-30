@@ -742,7 +742,7 @@ html:not(.motion) .gulung .filem { width: calc(var(--f) * var(--m) + 40px); } ht
 .plat::after { content: ""; position: absolute; inset: -20% -40%; background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / .75) 50%, transparent 58%); transform: translateX(calc(var(--kilat, .3) * 90% - 45%)); mix-blend-mode: soft-light; }
 .plat p { position: relative; font-size: clamp(64px, 13vw, 210px); font-stretch: 118%; font-weight: 520; line-height: .98; letter-spacing: -.055em; color: #17211e; text-shadow: 0 2px 0 rgb(255 255 255 / .6), 0 -2px 1px rgb(0 0 0 / .75); }
 .kaki__nota { padding-block: 34px 40px; font-size: 15px; color: #cbd6d0; }
-.kaki__nota { max-width: 1540px; }
+.kaki__nota { max-width: 1540px; } .kaki__nota { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; line-height: 1.5; } .kaki__hak { color: #fff; font-weight: 560; }
 
 .lb { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 24px; border: 0; color: #fff; background: #0b1210 var(--imej-bijian); background-blend-mode: soft-light; }
 .lb[open] { display: grid; grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); gap: 14px; }
@@ -1303,7 +1303,10 @@ body:has(.halaman-lain) .tukar { bottom: 8px; box-shadow: 0 0 0 1px rgb(255 255 
     </nav>
   </div>
   <div class="plat" data-plat><p aria-label="Lensara"><span aria-hidden="true">Lensara</span></p></div>
-  <p class="wrap kaki__nota">Lensara ialah jenama contoh. Harga, nama, polisi dan ulasan di laman ini rekaan, dan nombor telefon serta alamat akan diisi sebelum laman dibuka. Gambar contoh daripada <a class="link" href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a>.</p>
+  <div class="wrap kaki__nota">
+    <p class="kaki__hak">© 2026 Ipannet. Hak cipta terpelihara.</p>
+    <p>Laman percubaan: harga, nama, polisi dan ulasan di sini contoh sahaja. Gambar daripada <a class="link" href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a>.</p>
+  </div>
 </footer>
 
 <dialog class="lb" aria-label="Gambar portfolio" data-lb>
